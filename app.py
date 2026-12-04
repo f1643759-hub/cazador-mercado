@@ -15,17 +15,17 @@ def make_search_url(query: str) -> str:
 
 st.title("🔎 Cazador de Mercado (Versión Cero Costo)")
 st.write(
-    "Sube la foto de un objeto (por ejemplo, un posillo de porcelana) y genera al instante "
-    "las búsquedas de **quiénes lo venden** y **quiénes buscan comprarlo**, en exactos y equivalentes."
+    "Sube la foto de un objeto (por ejemplo, un molino de café) y genera al instante "
+    "las búsquedas de **quiénes venden** y **quiénes buscan comprar**, en exactos y equivalentes."
 )
 
 uploaded = st.file_uploader("Sube o toma la foto del objeto", type=["jpg", "jpeg", "png", "webp"])
 
 col_a, col_b, col_c = st.columns(3)
 with col_a:
-    objeto = st.text_input("Objeto principal", placeholder="Ej: posillo de porcelana")
+    objeto = st.text_input("Objeto principal", placeholder="Ej: molino de cafe de muelas")
 with col_b:
-    equivalente = st.text_input("Equivalente cercano", placeholder="Ej: pocillo cerámica / taza loza")
+    equivalente = st.text_input("Equivalente cercano", placeholder="Ej: moledor de granos electrico")
 with col_c:
     ubicacion = st.text_input("Ciudad o zona (opcional)", placeholder="Ej: Dosquebradas / Pereira")
 
@@ -35,7 +35,7 @@ if uploaded is not None:
 if objeto.strip():
     loc = f" {ubicacion.strip()}" if ubicacion.strip() else ""
     obj = objeto.strip()
-    eq = equivalente.strip() if equivalente.strip() else obj
+    eq = equivalente.strip() if equivalente.strip() else f"{obj} similar"
 
     st.divider()
     col_sell, col_buy = st.columns(2)
@@ -43,24 +43,24 @@ if objeto.strip():
     with col_sell:
         st.markdown("## 🏷️ Quiénes venden")
         st.markdown("### Coincidencia exacta")
-        q_v_exacto = f"{obj} precio tienda comprar{loc}"
+        q_v_exacto = f'"{obj}" (precio OR tienda OR comprar OR disponible OR envío){loc}'
         st.markdown(f"- [Buscar quienes venden **{obj}**{loc}]({make_search_url(q_v_exacto)})")
         st.code(q_v_exacto, language="text")
 
         st.markdown("### Equivalente cercano")
-        q_v_eq = f"{eq} precio tienda comprar{loc}"
+        q_v_eq = f'"{eq}" (precio OR tienda OR comprar OR disponible){loc}'
         st.markdown(f"- [Buscar quienes venden **{eq}**{loc}]({make_search_url(q_v_eq)})")
         st.code(q_v_eq, language="text")
 
     with col_buy:
         st.markdown("## 🎯 Quiénes buscan comprar")
         st.markdown("### Buscan algo exacto")
-        q_b_exacto = f'"{obj}" (busco OR compro OR necesito OR cotización OR "al por mayor"){loc}'
+        q_b_exacto = f'"{obj}" (busco OR compro OR necesito OR cotización OR "al por mayor" OR "quien venda"){loc}'
         st.markdown(f"- [Buscar quienes piden comprar **{obj}**{loc}]({make_search_url(q_b_exacto)})")
         st.code(q_b_exacto, language="text")
 
         st.markdown("### Buscan equivalente")
-        q_b_eq = f'"{eq}" (busco OR compro OR necesito OR cotización OR "al por mayor"){loc}'
+        q_b_eq = f'"{eq}" (busco OR compro OR necesito OR cotización OR "al por mayor" OR "quien venda"){loc}'
         st.markdown(f"- [Buscar quienes piden comprar **{eq}**{loc}]({make_search_url(q_b_eq)})")
         st.code(q_b_eq, language="text")
 
